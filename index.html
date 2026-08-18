@@ -1,1 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>waxy09</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
 
+        body {
+            background-color: #060308;
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* --- ОБНОВЛЕННАЯ ЛАВА-ЛАМПА (ФИОЛЕТОВЫЙ, КРАСНЫЙ, ОРАНЖЕВЫЙ) --- */
+        .lava-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            overflow: hidden;
+            filter: blur(80px);
+            opacity: 0.65;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            mix-blend-mode: screen;
+            animation: moveBlob 22s infinite alternate ease-in-out;
+        }
+
+        .blob-1 {
+            top: -20%;
+            left: -10%;
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.45) 0%, transparent 70%);
+            animation-duration: 28s;
+        }
+
+        .blob-2 {
+            bottom: -20%;
+            right: -10%;
+            width: 65vw;
+            height: 65vw;
+            background: radial-gradient(circle, rgba(239, 68, 68, 0.35) 0%, transparent 70%);
+            animation-duration: 22s;
+        }
+
+        .blob-3 {
+            top: 30%;
+            left: 40%;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, rgba(249, 115, 22, 0.35) 0%, transparent 70%);
+            animation-duration: 32s;
+        }
+
+        @keyframes moveBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(15%, 10%) scale(1.1); }
+            100% { transform: translate(-10%, -15%) scale(0.9); }
+        }
+
+        /* --- АНИМАЦИЯ ПУЗЫРЬКОВ С ОГНЕННОЙ ПОДСВЕТКОЙ --- */
+        .bubbles-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .bubble {
+            position: absolute;
+            bottom: -50px;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.12), rgba(239, 68, 68, 0.04));
+            border-radius: 50%;
+            box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.08), 0 0 15px rgba(249, 115, 22, 0.1);
+            animation: floatUp 14s infinite linear;
+        }
+
+        .b1 { left: 10%; width: 30px; height: 30px; animation-duration: 12s; animation-delay: 0s; }
+        .b2 { left: 25%; width: 15px; height: 15px; animation-duration: 16s; animation-delay: 2s; }
+        .b3 { left: 40%; width: 22px; height: 22px; animation-duration: 14s; animation-delay: 5s; }
+        .b4 { left: 55%; width: 12px; height: 12px; animation-duration: 18s; animation-delay: 1s; }
+        .b5 { left: 70%; width: 28px; height: 28px; animation-duration: 13s; animation-delay: 7s; }
+        .b6 { left: 85%; width: 18px; height: 18px; animation-duration: 15s; animation-delay: 3s; }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            15% { opacity: 0.5; }
+            85% { opacity: 0.5; }
+            100% { transform: translateY(-115vh) translateX(40px); opacity: 0; }
+        }
+
+        /* --- ГЛАВНАЯ КАРТОЧКА --- */
+        .card {
+            background: rgba(12, 8, 16, 0.5);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 45px 35px;
+            border-radius: 28px;
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.85);
+            position: relative;
+            z-index: 10;
+        }
+
+        .avatar {
+            width: 95px;
+            height: 95px;
+            background: linear-gradient(45deg, #2e1065, #7c2d12);
+            border-radius: 50%;
+            margin: 0 auto 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            border: 2px solid rgba(249, 115, 22, 0.2);
+            box-shadow: 0 0 25px rgba(239, 68, 68, 0.15);
+        }
+
+        h1 {
+            font-size: 34px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            background: linear-gradient(45deg, #ffffff, #fecdd3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            color: #78716c;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            margin-bottom: 35px;
+        }
+
+        .links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            padding: 16px;
+            border-radius: 15px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid transparent;
+            cursor: pointer;
+        }
+
+        .btn svg {
+            width: 22px;
+            height: 22px;
+            transition: transform 0.3s ease, fill 0.3s ease;
+        }
+
+        /* Кнопка 1: ТГ Канал (Фиолетовый неон) */
+        .btn-tg-channel {
+            background: rgba(139, 92, 246, 0.06);
+            border-color: rgba(139, 92, 246, 0.15);
+            color: #a78bfa;
+        }
+        .btn-tg-channel svg { fill: #a78bfa; }
+        .btn-tg-channel:hover {
+            background: #8b5cf6;
+            color: #fff;
+            box-shadow: 0 0 25px rgba(139, 92, 246, 0.5);
+            transform: translateY(-3px);
+        }
+        .btn-tg-channel:hover svg { fill: #fff; }
+
+        /* Кнопка 2: Личный ТГ (Красный неон) */
+        .btn-tg-private {
+            background: rgba(239, 68, 68, 0.06);
+            border-color: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+        }
+        .btn-tg-private svg { fill: #f87171; }
+        .btn-tg-private:hover {
+            background: #ef4444;
+            color: #fff;
+            box-shadow: 0 0 25px rgba(239, 68, 68, 0.5);
+            transform: translateY(-3px);
+        }
+        .btn-tg-private:hover svg { fill: #fff; }
+
+        /* Кнопка 3: TikTok (Оранжевый неон) */
+        .btn-tiktok {
+            background: rgba(249, 115, 22, 0.04);
+            border-color: rgba(249, 115, 22, 0.15);
+            color: #fb923c;
+        }
+        .btn-tiktok svg { fill: #fb923c; }
+        .btn-tiktok:hover {
+            background: #f97316;
+            color: #fff;
+            box-shadow: 0 0 25px rgba(249, 115, 22, 0.5);
+            transform: translateY(-3px);
+        }
+        .btn-tiktok:hover svg { fill: #fff; }
+
+        /* Кнопка 4: Discord (Микс-градиент: фиолетовый -> красный -> оранжевый) */
+        .btn-discord {
+            background: rgba(255, 255, 255, 0.02);
+            border-color: rgba(255, 255, 255, 0.08);
+            color: #fff;
+        }
+        .btn-discord svg { fill: #fff; }
+        .btn-discord:hover {
+            background: linear-gradient(45deg, #8b5cf6 0%, #ef4444 50%, #f97316 100%);
+            color: #fff;
+            box-shadow: 0 0 25px rgba(239, 68, 68, 0.4);
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="lava-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="bubbles-container">
+        <div class="bubble b1"></div>
+        <div class="bubble b2"></div>
+        <div class="bubble b3"></div>
+        <div class="bubble b4"></div>
+        <div class="bubble b5"></div>
+        <div class="bubble b6"></div>
+    </div>
+
+    <div class="card">
+        <div class="avatar">✨</div>
+        <h1>waxy09</h1>
+        <div class="subtitle">Мои контакты</div>
+        
+        <div class="links-container">
+            <!-- ТЕЛЕГРАМ КАНАЛ -->
+            <a href="https://t.me" target="_blank" class="btn btn-tg-channel">
+                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-1-.65-.35-1 .22-1.62.15-.15 2.7-2.46 2.75-2.67.01-.03.01-.14-.06-.2-.07-.06-.17-.04-.25-.02-.11.02-1.83 1.16-5.16 3.41-.49.33-.93.5-1.33.49-.44-.01-1.29-.25-1.92-.45-.77-.25-1.39-.39-1.34-.83.03-.23.35-.46.97-.71 3.8-1.65 6.34-2.74 7.61-3.26 3.62-1.49 4.37-1.75 4.86-1.75.11 0 .35.03.5.16.13.1.17.25.18.36z"/></svg>
+                Telegram Канал
+            </a>
+
+            <!-- ЛИЧНЫЙ ТЕЛЕГРАМ -->
+            <a href="https://t.me" target="_blank" class="btn btn-tg-private">
